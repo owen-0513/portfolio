@@ -132,6 +132,8 @@ const projects=[
   "desc": "以兩隻貓為主角，把場景繪製、角色動作和聲音混合拆成獨立模組。",
   "technical": "分開管理角色、故事和場景，讓同一組角色能重複出現在不同短片。逐格繪製後再合成影音。",
   "label": "ANIMATION STUDIO",
+  "url": "https://www.youtube.com/@%E9%BA%BB%E7%B3%AC%E8%88%87%E7%B3%96%E7%B3%96",
+  "cta": "前往 YouTube 頻道",
   "tone": "#663c39",
   "demo": [
     [
