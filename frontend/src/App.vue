@@ -4,10 +4,23 @@
 <section class="intro"><div class="identity"><img class="portrait" src="/owen.png" width="150" height="150" alt="曾證蒼 Owen Tseng"><div><small>FULL-STACK &amp; AI APPLICATION ENGINEER</small><h1>Owen Tseng<span>.</span></h1><p class="cn">曾證蒼</p></div></div><div><h2>全端與 AI 應用工程師</h2><p>我曾協助企業將 JBoss 系統遷移至 Spring Boot，也用 Python 和 Java 開發 AI 問答與客服系統。我的全端開發經驗涵蓋 Vue.js 介面、後端 API 與部署流程。</p><div class="links"><a class="action" href="#work">瀏覽作品 ↓</a><a href="#experience">工作經歷</a><a href="#contact">洽談職缺 ↗</a></div></div></section>
 <section id="work"><div class="row filter"><h2>精選作品</h2><div class="filters"><button v-for="c in groups" :key="c" :aria-pressed="group===c" @click="group=c">{{ c }}</button></div></div>
 <div class="grid"><article v-for="p in visible" :key="p.name">
-<a class="stage" :style="{background:p.color}" :href="p.url" target="_blank" rel="noopener" :aria-label="'開啟 '+p.name"><div class="window"><div class="chrome"><i>● ● ●</i>{{ p.url.split('/')[2] }}<b>↗</b></div>
+<div v-if="p.demo" class="sample" :style="{background:p.tone}">
+  <div class="sample-label">{{p.label}} <span>流程示意</span></div>
+  <div class="sample-output" aria-live="polite">{{p.demo[selected[p.label] || 0][1]}}</div>
+  <div class="sample-tabs"><button v-for="(step,i) in p.demo" :key="step[0]" :aria-pressed="(selected[p.label] || 0)===i" @click="selected[p.label]=i">{{step[0]}}</button></div>
+</div>
+<a v-else class="stage" :style="{background:p.color}" :href="p.url" target="_blank" rel="noopener" :aria-label="'開啟 '+p.name"><div class="window"><div class="chrome"><i>● ● ●</i>{{ p.url.split('/')[2] }}<b>↗</b></div>
 <div v-if="p.frame" class="viewport" v-fit><iframe :src="p.url" :title="p.name+' 網站預覽'" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" :style="{width:p.frame+'px',height:p.frame*0.54+'px','--width':p.frame}"></iframe></div>
 <div v-else class="diagram"><small>{{p.kicker}}</small><div v-for="(step,i) in p.steps" :key="step"><span>0{{i+1}}</span>{{step}}</div></div></div></a>
-<div class="body"><small>{{ p.category }} / {{p.stack}}</small><h3>{{p.name}}</h3><p>{{p.desc}}</p><details><summary>功能與技術細節</summary><p>{{p.technical}}</p></details><p class="note">{{p.note}}</p><div class="links"><a class="action" :href="p.url" target="_blank" rel="noopener">{{p.cta}} ↗</a><a v-for="link in p.code" :key="link[0]" :href="'https://github.com/owen-0513/'+link[1]" target="_blank" rel="noopener">{{link[0]}} ↗</a></div></div></article></div></section>
+<div class="body"><small>{{ p.category }} / {{p.stack}}</small><h3>{{p.name}}</h3><p>{{p.desc}}</p><details><summary>功能與技術細節</summary><p>{{p.technical}}</p></details><p v-if="p.note" class="note">{{p.note}}</p><div v-if="p.url" class="links"><a class="action" :href="p.url" target="_blank" rel="noopener">{{p.cta}} ↗</a><a v-for="link in p.code" :key="link[0]" :href="'https://github.com/owen-0513/'+link[1]" target="_blank" rel="noopener">{{link[0]}} ↗</a></div></div></article></div>
+<div v-if="group==='全部'||group==='實用工具'" class="utilities"><h3>日常自動化工具</h3><div class="utility-list">
+<div><b>Excel 多檔比對</b><p>以 pandas 合併多份附表，與主表比對後匯出 Excel 報告。</p></div>
+<div><b>Word 批次標記</b><p>用 JSZip 讀取 DOCX，修改文件 XML，一次標記多個關鍵字。</p></div>
+<div><b>Discord 排程提醒</b><p>依時區、星期與時段判斷是否需要發送提醒。</p></div>
+<div><b>片頭自動略過</b><p>利用瀏覽器擴充功能偵測 Netflix 播放器的略過按鈕。</p></div>
+<div><b>語音開啟網頁</b><p>將語音辨識結果轉成開啟指定網站的指令。</p></div>
+</div></div>
+</section>
 <section class="career" id="experience">
 <div><small>EXPERIENCE</small><h2>工作經歷</h2><p>我從 SSD、NAND Flash 與 eMMC 測試起步，透過訊號分析追蹤缺陷。轉入軟體開發後，工作範圍從 Java API 延伸到企業系統遷移與 AI 服務整合。</p></div>
 <div class="timeline">
@@ -21,6 +34,144 @@
 </template>
 <script>
 const projects=[
+{
+  "name": "墨工｜本機 AI 助理",
+  "stack": "Python · Local LLM",
+  "desc": "把語音和文字指令放進同一個桌面介面，讓使用者決定只聽建議，或交給助理執行任務。",
+  "technical": "語音模式由使用者啟動與停止收音。辨識後的文字交給本機模型處理，問答模式則可先確認做法。",
+  "label": "LOCAL AGENT",
+  "tone": "#113c45",
+  "demo": [
+    [
+      "語音輸入",
+      "請幫我開啟瀏覽器"
+    ],
+    [
+      "辨識意圖",
+      "動作 → 開啟網頁"
+    ],
+    [
+      "執行任務",
+      "呼叫瀏覽器，開啟指定頁面"
+    ]
+  ],
+  "category": "AI 應用"
+},
+{
+  "name": "ClipForge｜影片自動剪輯",
+  "stack": "Python · faster-whisper · FFmpeg",
+  "desc": "從長影片取出人聲，依逐字稿時間碼剪出片段，同時產生字幕檔。",
+  "technical": "先將音訊轉成 16 kHz 單聲道，再排除空白、重複與過短的字幕段落。FFmpeg 負責剪接與字幕壓製。",
+  "label": "CLIPFORGE",
+  "tone": "#352755",
+  "demo": [
+    [
+      "語音轉文字",
+      "00:12 – 00:16　今天來試試自動剪輯。"
+    ],
+    [
+      "篩選片段",
+      "保留 4 秒語句，略過相鄰的重複句。"
+    ],
+    [
+      "輸出",
+      "highlight.mp4 ＋ captions.srt"
+    ]
+  ],
+  "category": "AI 應用"
+},
+{
+  "name": "AI 影集製作系統",
+  "stack": "Python · TTS · SRT",
+  "desc": "把劇情、畫面、旁白與字幕拆成可重複執行的步驟，批次製作分集短片。",
+  "technical": "將故事拆成場景，分別產生圖像和語音，再依時間軸組合字幕與畫面。輸出包含影片和獨立字幕。",
+  "label": "SERIES FACTORY",
+  "tone": "#183560",
+  "demo": [
+    [
+      "分鏡",
+      "鏡頭 01　清晨，列車進站。"
+    ],
+    [
+      "配音與字幕",
+      "00:00 – 00:03　第一班車來了。"
+    ],
+    [
+      "合成",
+      "第 01 集　MP4 ＋ SRT"
+    ]
+  ],
+  "category": "AI 應用"
+},
+{
+  "name": "暮光畫室｜本機圖像生成",
+  "stack": "Python · Stable Diffusion",
+  "desc": "在瀏覽器輸入畫面描述、尺寸與種子值，透過本機模型生成圖片並下載 PNG。",
+  "technical": "網頁將提示詞和構圖參數送到 Python 服務，後端驗證輸入並呼叫本機繪圖模組，回傳圖像供預覽。",
+  "label": "IMAGE STUDIO",
+  "tone": "#49345b",
+  "demo": [
+    [
+      "提示詞",
+      "A watercolor lighthouse at sunset"
+    ],
+    [
+      "畫面設定",
+      "直式 512 × 768　種子值 21"
+    ],
+    [
+      "輸出",
+      "預覽結果並下載 PNG"
+    ]
+  ],
+  "category": "AI 應用"
+},
+{
+  "name": "麻糬與糖糖｜雙貓動畫",
+  "stack": "Python · Rendering",
+  "desc": "以兩隻貓為主角，把場景繪製、角色動作和聲音混合拆成獨立模組。",
+  "technical": "分開管理角色、故事和場景，讓同一組角色能重複出現在不同短片。逐格繪製後再合成影音。",
+  "label": "ANIMATION STUDIO",
+  "tone": "#663c39",
+  "demo": [
+    [
+      "故事",
+      "麻糬發現窗邊有一顆星星。"
+    ],
+    [
+      "場景",
+      "夜空背景、窗台、雙貓角色"
+    ],
+    [
+      "合成",
+      "逐格渲染畫面並混合音軌"
+    ]
+  ],
+  "category": "影音創作"
+},
+{
+  "name": "即時繁中翻譯器",
+  "stack": "JavaScript · Chrome MV3",
+  "desc": "在原本的閱讀頁面直接查詢選取文字，也能切換全頁雙語閱讀。",
+  "technical": "Chrome 內容腳本監聽選字操作，向翻譯服務取得繁中結果，再以浮動提示或段落對照呈現。",
+  "label": "BILINGUAL READER",
+  "tone": "#21483e",
+  "demo": [
+    [
+      "選取文字",
+      "The train arrives at noon."
+    ],
+    [
+      "翻譯提示",
+      "列車將於中午抵達。"
+    ],
+    [
+      "雙語閱讀",
+      "The train arrives at noon. ／ 列車將於中午抵達。"
+    ]
+  ],
+  "category": "實用工具"
+},
 {category:'AI 應用',stack:'Vue.js · Python · scikit-learn',name:'BitcoinAnalysis｜行情分析',url:'https://owentsengportfolio.netlify.app/bitcoin',color:'#cedffc',frame:900,desc:'在比特幣和以太幣之間切換，查看市場資料、模型估計值與資料時間。',technical:'Python 整理歷史價格與技術指標，分別訓練兩個隨機森林迴歸模型。Vue 將行情與模型請求分開處理，提供逾時重試與快取提示。',note:'模型實驗展示，資料可能來自歷史快取。',cta:'開啟分析頁',code:[['前端','BitcoinAnalysis/tree/main/frontend'],['後端','BitcoinAnalysis/tree/main/backend']]},
 {category:'商業接案',stack:'Freelance Project',name:'宏家科技｜雙語企業官網',url:'https://aiseetech.netlify.app/',color:'#c9e0ec',frame:1140,desc:'為電子零組件供應商宏家科技開發中英文官網，讓採購人員能依產品類別查找零件資訊，並直接聯繫業務團隊。',technical:'將公司介紹、採購服務、產品線與聯絡資訊整合在單頁網站。訪客可用導覽列跳至指定區段，點選 EN 切換英文版，查看零件供應與 BOM 表優化服務。',note:'Aisee Technology · 客戶委託開發',cta:'瀏覽企業官網'},
 {category:'網頁遊戲',stack:'Web · 本機存檔',name:'暖日喵巷｜合合小屋',url:'https://catsgame.owengameplay.workers.dev/',color:'#f4d8b6',frame:1100,desc:'合成家具、佈置小屋，陪貓咪長大。從工坊左上角的兩個粉紅坐墊開始，合成第一張小圓凳。',technical:'以 AI 輔助開發。點選與拖曳都能完成合成，支援家具重新擺位、委託交付、最近 30 步復原與存檔備份。',note:'進度保存在目前的瀏覽器。',cta:'立即遊玩'},
@@ -31,7 +182,7 @@ const projects=[
 {category:'網頁遊戲',stack:'Web · 3D 武俠',name:'月影江湖｜桃花渡',url:'https://3dgame.owengameplay.workers.dev/',color:'#ecd0da',kicker:'月影江湖 / 桃花渡',steps:['載入桃花渡場景','拖曳滑鼠旋轉視角','按 Enter 進入江湖'],desc:'從桃花渡啟程。在桃林與燈籠環繞的 3D 場景中，從不同角度查看服裝與武器。',technical:'遊戲開場整合 3D 場景、鏡頭旋轉與鍵盤操作。開啟遊戲後可從進度條查看場景載入狀態。',note:'建議使用電腦開啟，首次載入 3D 場景需稍候。',cta:'立即遊玩'},
 {category:'網頁遊戲',stack:'Web · 訪客模式',name:'暮松堡｜英雄召喚戰記',url:'https://td.owengameplay.workers.dev/',color:'#c6ddd6',frame:960,desc:'選擇訪客試玩，建立角色後展開塔防冒險。每個本機帳號提供四個角色欄位。',technical:'以 AI 輔助開發。角色選擇介面整合本機進度與備份功能，玩家可以匯出及匯入存檔。',note:'免註冊即可試玩，進度只保存在本機。',cta:'立即遊玩'}
 ];
-export default {name:'OwenPortfolio',directives:{fit:{mounted(el){el.observer=new ResizeObserver(()=>{const f=el.querySelector("iframe");if(f) f.style.transform="scale("+el.clientWidth/parseFloat(f.style.width)+")"});el.observer.observe(el)},unmounted(el){el.observer.disconnect()}}},data(){return {jobs:[["2025.03 — 2025.12","緯創軟體","軟體工程師","參與 JBoss 系統遷移、Spring Boot 版本升級與 CI/CD 流程整合。"],["2024.12 — 2025.03","台灣自游邦信息科技","全端工程師","維護 Spring Boot、JSP 與 Vue.js 應用，以 Python 和 Java 開發 AI 問答及客服系統，並參與阿里雲部署。"],["2023.07 — 2024.11","敦陽科技","高級軟體工程師","開發 PLM 系統前後端功能，架設 GitLab 並推動團隊導入版本控制。"],["2023.01 — 2023.06","索爾斯科技","Java 後端軟體工程師","開發 Java 後端功能與 API，處理系統錯誤及資料庫相關問題。"],["2022.04 — 2022.11","蟲洞科技","軟體工程師","參與系統建置與維護，使用 Java、Tomcat 和 SQL Server。"]],group:'全部',groups:['全部','商業接案','全端開發','AI 應用','互動前端','網頁遊戲']}},computed:{visible(){return projects.filter(p=>this.group==='全部'||p.category===this.group)}}}
+export default {name:'OwenPortfolio',directives:{fit:{mounted(el){el.observer=new ResizeObserver(()=>{const f=el.querySelector("iframe");if(f) f.style.transform="scale("+el.clientWidth/parseFloat(f.style.width)+")"});el.observer.observe(el)},unmounted(el){el.observer.disconnect()}}},data(){return {jobs:[["2025.03 — 2025.12","緯創軟體","軟體工程師","參與 JBoss 系統遷移、Spring Boot 版本升級與 CI/CD 流程整合。"],["2024.12 — 2025.03","台灣自游邦信息科技","全端工程師","維護 Spring Boot、JSP 與 Vue.js 應用，以 Python 和 Java 開發 AI 問答及客服系統，並參與阿里雲部署。"],["2023.07 — 2024.11","敦陽科技","高級軟體工程師","開發 PLM 系統前後端功能，架設 GitLab 並推動團隊導入版本控制。"],["2023.01 — 2023.06","索爾斯科技","Java 後端軟體工程師","開發 Java 後端功能與 API，處理系統錯誤及資料庫相關問題。"],["2022.04 — 2022.11","蟲洞科技","軟體工程師","參與系統建置與維護，使用 Java、Tomcat 和 SQL Server。"]],selected:{},group:'全部',groups:['全部','影音創作','實用工具','商業接案','全端開發','AI 應用','互動前端','網頁遊戲']}},computed:{visible(){return projects.filter(p=>this.group==='全部'||p.category===this.group)}}}
 </script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f9f6;color:#142138;font:16px/1.7 Arial,'Microsoft JhengHei',sans-serif;--blue:#194ccb;--rule:#d7dfe7}a,button{color:inherit;text-decoration:none;cursor:pointer}a:hover,summary:hover{color:var(--blue);text-decoration:underline}button{font:inherit}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #de8623;outline-offset:3px}.wrap{width:min(1170px,91%);margin:auto}.row,nav,.filters,.links,.brand,.chrome{display:flex;align-items:center;gap:20px}.row,.chrome{justify-content:space-between}.row,.filters,.links{flex-wrap:wrap}header{border-bottom:1px solid var(--rule)}header .row{min-height:72px;font-weight:600;font-size:14px}.brand{font-size:18px;gap:10px;letter-spacing:-.5px}.brand b{display:grid;place-items:center;color:white;background:var(--blue);width:36px;height:36px;border-radius:50%;font:bold 16px monospace}
@@ -41,4 +192,11 @@ export default {name:'OwenPortfolio',directives:{fit:{mounted(el){el.observer=ne
 
 #top,.career,.cases,.automation,#skills,#work,footer{scroll-margin-top:24px}.career,.cases,.automation{padding:52px 0;border-top:1px solid var(--rule)}.career{margin-top:56px;display:grid;grid-template-columns:32% 1fr;gap:9%}.timeline{border-left:1px solid #bccde1;padding-left:30px}.timeline article{background:none;border:none;border-radius:0;display:block;position:relative;overflow:visible}.timeline article+article{margin-top:28px}.timeline article:before{content:'';position:absolute;border-radius:50%;background:#194ccb;width:10px;height:10px;left:-35.5px;top:9px;box-shadow:0 0 0 4px #f8f9f6}.timeline h3{display:inline-block;margin:4px 14px 0 0;font-size:21px}.timeline small{display:block}.timeline b{font-size:14px;color:#475974}.timeline p{margin:5px 0 0}.casegrid{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin-top:24px}.cases .casegrid>div{border-top:2px solid #18365f;padding:20px 0 0}.archive{font-size:14px}.flow{background:#152744;color:white;border-radius:14px;padding:25px}.flow small,.flow b{color:#a3d6ff}.flow ol{margin:10px 0 0;padding-left:22px}.flow li{padding:10px 0;border-top:1px solid #ffffff29}.flow b{float:right;font:14px/1.9 monospace}#skills{margin:0}.badge{margin-top:26px;padding:20px;background:#e8eefc;border-radius:12px;display:block;color:#1745aa;font-weight:bold}.intro .links{margin-top:18px}.intro .links a:not(.action){color:var(--blue)}.intro .cn{font-size:18px;letter-spacing:3px;font-weight:600;margin:6px 0 0}.intro h1{font-size:clamp(44px,6.4vw,82px)}
 @media(max-width:850px){.career,.casegrid{grid-template-columns:1fr;gap:24px}.career,.cases,.automation{padding:32px 0}.flow{padding:17px}.flow li{font-size:14px}.flow b{font-size:12px}.timeline h3{display:block}header nav{gap:11px;font-size:13px}.brand{font-size:0;gap:0}header .row{gap:8px}.intro .links{gap:12px}.intro .cn{font-size:16px}.casegrid h3{font-size:21px}}@media(max-width:480px){nav a:last-child{display:none}.flow b{float:none;display:block}}.intro .identity{display:flex;align-items:center;gap:clamp(14px,1.7vw,24px)}.portrait{flex:none;width:clamp(100px,11.7vw,150px);height:auto;aspect-ratio:1;border-radius:50%;border:5px solid white;box-shadow:0 0 0 1px #cad7ed;object-fit:cover}.identity h1{font-size:clamp(38px,5vw,64px);white-space:nowrap}.identity small{display:block;line-height:1.45;margin-bottom:5px}@media(max-width:850px){.portrait{width:clamp(76px,22vw,132px)}.identity h1{font-size:clamp(26px,8.6vw,60px)}.identity small{font-size:clamp(10px,2.5vw,12px)}.identity .portrait{border-width:3px}}
+.sample{color:white;display:grid;align-content:space-between;gap:20px;padding:6%;min-height:245px}
+.sample-label,.sample-tabs{display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap}
+.sample-label{font:600 12px monospace;letter-spacing:1px;color:#d6e7fa}
+.sample-output{font-size:clamp(16px,1.5vw,21px);line-height:1.6;min-height:3.2em;border-left:3px solid #92e6d4;padding-left:14px;overflow-wrap:anywhere}
+.sample-tabs button{flex:auto;background:transparent;color:#fff;border:1px solid #ffffff66;border-radius:8px;font-size:13px;padding:9px 5px;cursor:pointer}
+.sample-tabs button[aria-pressed=true],.sample-tabs button:hover{background:white;color:#14253f}
+.utilities{margin-top:38px}.utility-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px}.utility-list>div{border-top:2px solid #b7c9de;padding-top:16px}.utility-list p{font-size:15px;margin:6px 0}
 </style>
