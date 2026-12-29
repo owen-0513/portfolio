@@ -3,7 +3,7 @@
 <main class="wrap" id="top">
 <section class="intro"><div class="identity"><img class="portrait" src="/owen.png" width="150" height="150" alt="曾證蒼 Owen Tseng"><div><small>AI APPLICATION &amp; INTEGRATION ENGINEER</small><h1>Owen Tseng<span>.</span></h1><p class="cn">曾證蒼</p></div></div><div><h2>AI 應用與系統整合工程師</h2><p>我用 Python 和 Java 開發過 AI 問答與客服系統，也參與企業系統遷移和部署。從半導體測試到後端開發，我現在關注如何把語音辨識與語言模型整合進企業流程。</p><div class="links"><a class="action" href="#work">精選作品 ↓</a><a href="#ai-lab">AI 技術案例</a><a href="#contact">洽談職缺 ↗</a></div></div></section>
 <section id="work"><div class="row filter"><h2>精選作品</h2><div class="filters"><button v-for="c in groups" :key="c" :aria-pressed="group===c" @click="group=c">{{ c }}</button></div></div>
-<p class="project-intro">{{group}} · {{visible.length}} 件作品　<a href="#ai-lab">查看本機架構與剪輯示範 ↓</a></p>
+<p class="project-intro">{{group}} · {{visible.length}} 件作品 · <a href="#ai-lab">查看本機架構與剪輯示範 ↓</a></p>
 <div class="grid"><article v-for="p in visible" :key="p.name">
 <div v-if="p.demo" class="sample" :style="{background:p.tone}">
   <div class="sample-label">{{p.label}} <span>流程示意</span></div>
